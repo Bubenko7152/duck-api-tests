@@ -1,5 +1,6 @@
 package autotests;
 
+import base.BaseTest;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
 import com.consol.citrus.dsl.runner.TestRunner;

@@ -2,30 +2,35 @@ plugins {
     id 'java'
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
+group 'org.example'
+version '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    // Citrus + TestNG — всё только для тестов
+    // --- Citrus + TestNG: всё только для тестов ---
     testImplementation 'com.consol.citrus:citrus-base:3.4.0'
-    testImplementation 'com.consol.citrus:citrus-testng:3.4.0'
-    testImplementation 'com.consol.citrus:citrus-spring:3.4.0'
     testImplementation 'com.consol.citrus:citrus-http:3.4.0'
-    testImplementation 'com.consol.citrus:citrus-validation-json:3.4.0'
-    testImplementation 'com.consol.citrus:citrus-java-dsl:3.4.0'   // ← ЭТОЙ СТРОКИ РАНЬШЕ НЕ ХВАТАЛО
+    testImplementation 'com.consol.citrus:citrus-spring:3.4.0'
+    testImplementation 'com.consol.citrus:citrus-testng:3.4.0'
+    testImplementation 'com.consol.citrus:citrus-java-dsl:3.4.0' // как в гитхабе
 
-    // логирование и Lombok
+    // --- логирование и Lombok ---
     testImplementation 'org.slf4j:slf4j-reload4j:2.0.7'
-    testImplementation 'org.projectlombok:lombok:1.18.28'
+    testImplementation 'org.projectlombok:lombok:1.18.20'
 
-    // TestNG
+    // --- Allure + TestNG: ЭТО ТО, ЧЕГО НЕ ХВАТАЛО ---
+    testImplementation 'io.qameta.allure:allure-testng:2.24.0'
+
+    // --- TestNG ---
     testImplementation 'org.testng:testng:7.7.0'
 }
 
 test {
     useTestNG()
+
+    // Куда складывать json-ы для Allure
+    systemProperty "allure.results.directory", "$buildDir/allure-results"
 }
